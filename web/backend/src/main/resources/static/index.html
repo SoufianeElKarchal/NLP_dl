@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -16,108 +17,144 @@
 
 <body>
 
-    <main class="container">
+    <div class="app-layout">
 
-        <header>
-            <h1 lang="ar" dir="rtl">
-                تلخيص النصوص العربية
-            </h1>
+        <!-- Contenu principal -->
+        <main class="container">
 
-            <h2>Arabic Text Summarization</h2>
+            <header>
+                <h1 lang="ar" dir="rtl">
+                    تلخيص النصوص العربية
+                </h1>
 
-            <p>Résumé automatique de textes arabes</p>
+                <h2>Arabic Text Summarization</h2>
 
-            <span class="demo">
-                Mode démonstration — Mock API
-            </span>
-        </header>
+                <p>Résumé automatique de textes arabes</p>
 
-        <section class="panel">
+                <span class="demo">
+                    Mode démonstration — Mock API
+                </span>
+            </header>
 
-            <form id="summaryForm">
+            <!-- Formulaire de résumé -->
+            <section class="panel">
 
-                <label for="sourceText">
-                    Texte original
-                </label>
+                <form id="summaryForm">
 
-                <textarea
-                    id="sourceText"
-                    lang="ar"
-                    dir="rtl"
-                    placeholder="أدخل النص العربي هنا..."
-                    rows="10"
-                    required
-                ></textarea>
+                    <label for="sourceText">
+                        Texte original
+                    </label>
 
-                <p id="counter">0 mots · 0 caractères</p>
+                    <textarea
+                        id="sourceText"
+                        lang="ar"
+                        dir="rtl"
+                        placeholder="أدخل النص العربي هنا..."
+                        rows="10"
+                        required
+                    ></textarea>
 
-                <div class="actions">
+                    <p id="counter">
+                        0 mots · 0 caractères
+                    </p>
 
-                    <button id="clearBtn"
+                    <div class="actions">
+
+                        <button id="clearBtn"
+                                type="button"
+                                class="secondary">
+                            Effacer
+                        </button>
+
+                        <button id="summarizeBtn"
+                                type="submit">
+                            Générer le résumé
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div id="loader" role="status" hidden>
+                    <span class="spinner"></span>
+                    Génération du résumé en cours...
+                </div>
+
+                <p id="error" role="alert" hidden></p>
+
+            </section>
+
+            <!-- Résultat du résumé -->
+            <section id="result" class="panel" hidden>
+
+                <div class="result-header">
+
+                    <h2>Résumé généré</h2>
+
+                    <button id="copyBtn"
                             type="button"
                             class="secondary">
-                        Effacer
-                    </button>
-
-                    <button id="summarizeBtn"
-                            type="submit">
-                        Générer le résumé
+                        Copier
                     </button>
 
                 </div>
 
-            </form>
+                <p id="summary" lang="ar" dir="rtl"></p>
 
-            <div id="loader" role="status" hidden>
-                <span class="spinner"></span>
-                Génération du résumé en cours...
-            </div>
+                <div class="statistics">
 
-            <p id="error" role="alert" hidden></p>
+                    <div class="stat">
+                        <span>Temps de traitement</span>
+                        <strong id="processingTime">-</strong>
+                    </div>
 
-        </section>
+                    <div class="stat">
+                        <span>Tokens générés</span>
+                        <strong id="tokenCount">-</strong>
+                    </div>
 
-        <section id="result" class="panel" hidden>
-
-            <div class="result-header">
-
-                <h2>Résumé généré</h2>
-
-                <button id="copyBtn"
-                        type="button"
-                        class="secondary">
-                    Copier
-                </button>
-
-            </div>
-
-            <p id="summary" lang="ar" dir="rtl"></p>
-
-            <div class="statistics">
-
-                <div class="stat">
-                    <span>Temps de traitement</span>
-                    <strong id="processingTime">-</strong>
                 </div>
 
-                <div class="stat">
-                    <span>Tokens générés</span>
-                    <strong id="tokenCount">-</strong>
-                </div>
+            </section>
+
+            <footer>
+                Projet NLP — Arabic Abstractive Text Summarization
+            </footer>
+
+        </main>
+
+        <!-- Barre latérale d'historique -->
+        <aside class="history-sidebar" id="historySidebar">
+
+            <div class="history-header">
+
+                <h2>Historique</h2>
+
+                <span id="historyCount">0</span>
 
             </div>
 
-            <h3>Tokens générés par le modèle</h3>
+            <button id="newSummaryBtn" type="button">
+                + Nouveau résumé
+            </button>
 
-            <div id="tokens"></div>
+            <div id="historyList" class="history-list">
 
-        </section>
+                <p class="empty-history">
+                    Aucun résumé enregistré.
+                </p>
 
-        <footer>
-            Projet NLP — Arabic Abstractive Text Summarization
-        </footer>
+            </div>
 
-    </main>
+            <button id="clearHistoryBtn"
+                    type="button"
+                    class="secondary">
+                Vider l'historique
+            </button>
+
+        </aside>
+
+    </div>
 
 </body>
 
