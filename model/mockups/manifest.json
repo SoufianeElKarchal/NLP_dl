@@ -1,0 +1,24 @@
+{
+  "status": "synthetic_mockup_not_real_training_data",
+  "seed": 41,
+  "partition_method": "group_by_event_72_12_12_plus_2_user_samples",
+  "row_counts": {
+    "train": 145,
+    "validation": 25,
+    "test": 24
+  },
+  "vocab_size": 144,
+  "embedding_shape": [
+    144,
+    300
+  ],
+  "embedding_dtype": "float32",
+  "embedding_provenance": "random_gaussian_simulated_not_aravec",
+  "files_sha256": {
+    "embeddings.npy": "da6bf55c9443dc79b303bc1d042c2da4547da635e930c43f78b38d26408aa572",
+    "test.csv": "38d13fc25531b34d168cf4776fa5f537a759caa3a41d3a81be32f9fdd4d588ff",
+    "train.csv": "44ed96b7ca2913f9c82f80109f7c5262d40033953aa51cd0e16e045d1ae49ff1",
+    "validation.csv": "a77db6179a433e9db19891d2948d29d3e8ac092d5550d855b4f8c2a1de98ebb9",
+    "vocabulary.json": "d9e626bc8409538aa306a36634eb58e3d7f578f330045e3d49e65d07331e27e7"
+  }
+}
