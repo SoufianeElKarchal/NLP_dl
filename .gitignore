@@ -22,6 +22,12 @@ target/
 # Logs
 *.log
 
+# Grands datasets
+data/raw_data/
+data/merged_data/
+
+
 # Fichiers système
 .DS_Store
 Thumbs.db
+*.csv 
